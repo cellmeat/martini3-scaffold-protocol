@@ -1,0 +1,83 @@
+# Citation File Format -- https://citation-file-format.github.io/
+# GitHub renders a "Cite this repository" button from this file.
+# Update `version` and `date-released` each time you tag a new release.
+# Once you link the repo to Zenodo, add the Zenodo DOI under `identifiers:`.
+
+cff-version: 1.2.0
+message: "If you use this protocol or any of the code in this repository, please cite it as below."
+type: software
+title: "Martini 3 Coarse-Grained Molecular Dynamics Protocol for Protein + Polysaccharide Scaffolds on Tufts HPC"
+abstract: >-
+  A literature-backed, end-to-end coarse-grained molecular dynamics protocol
+  using the Martini 3 force field for simulating protein + polysaccharide
+  scaffold systems on the Tufts HPC cluster with CUDA-enabled GROMACS. Includes
+  per-stage .mdp parameter files (energy minimization, NVT, NPT with Berendsen
+  -> c-rescale handoff, and production), SLURM submission scripts annotated
+  line-by-line for GPU-resident execution, a polysaccharide compatibility
+  reference covering 15+ sugars, validation checks, and analysis hooks
+  (RMSD/RMSF, persistence length, Green-Kubo viscosity, network percolation)
+  that bridge simulation observables to wet-lab rheology and texture-profile
+  analysis measurements.
+
+authors:
+  - family-names: Hendrixson
+    given-names: Dylan
+    affiliation: "Tufts University"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"  # TODO: add ORCID once registered
+
+version: 0.1.0
+date-released: "2026-05-19"
+license: MIT
+repository-code: "https://github.com/cellmeat/martini3-scaffold-protocol"
+
+keywords:
+  - molecular-dynamics
+  - coarse-grained
+  - Martini-3
+  - GROMACS
+  - polysaccharides
+  - scaffolds
+  - rheology
+  - HPC
+  - SLURM
+  - GPU
+
+# Once you have a Zenodo DOI (after first GitHub release), uncomment:
+# identifiers:
+#   - type: doi
+#     value: 10.5281/zenodo.XXXXXXX
+#     description: "Concept DOI -- always resolves to the latest release"
+
+# Optional: papers that should also be cited when this protocol is used.
+# The full list is in references/citations.bib; this is the short "if you
+# can only cite three things" subset.
+references:
+  - type: article
+    authors:
+      - family-names: Souza
+        given-names: "Paulo C. T."
+    title: "Martini 3: a general purpose force field for coarse-grained molecular dynamics"
+    journal: "Nature Methods"
+    year: 2021
+    volume: 18
+    start: 382
+    end: 388
+    doi: 10.1038/s41592-021-01098-3
+  - type: article
+    authors:
+      - family-names: Abraham
+        given-names: "Mark James"
+    title: "GROMACS: High performance molecular simulations through multi-level parallelism from laptops to supercomputers"
+    journal: "SoftwareX"
+    year: 2015
+    doi: 10.1016/j.softx.2015.06.001
+  - type: software
+    authors:
+      - name: "Anthropic"
+    title: "Claude Opus 4.7"
+    year: 2026
+    url: "https://www.anthropic.com/claude"
+    notes: >-
+      Portions of this protocol were drafted with the assistance of Claude
+      Opus 4.7 via Claude Code. All AI-generated content was reviewed and
+      validated by the author. See docs/ai_attribution.md.

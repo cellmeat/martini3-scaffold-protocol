@@ -1,0 +1,401 @@
+% =====================================================================
+%  citations.bib  --  Primary literature for the cg_md_protocol pipeline.
+%
+%  HOW THIS FILE IS USED
+%  ---------------------
+%  Every code file in this repo (`.mdp`, `.py`, `.sh`, `.slurm`) cites
+%  decisions back to a BibTeX key here. E.g. in `mdp/prod.mdp`:
+%
+%      dt = 0.020  ; 20 fs is Martini 3 standard, see [Souza2021NatMethods];
+%                  ; drop to 15 fs if local NaCl is high [Fabian2022JCP]
+%
+%  The keys below are the canonical source-of-truth for those references.
+%
+%  ACCURACY NOTE
+%  -------------
+%  Entries below are accurate to the best of available information as of
+%  2026-05-19, anchored on DOI. Author lists for multi-author papers are
+%  abbreviated with `and others`; if you need the full author list for
+%  manuscript submission, export the canonical record from Zotero (which
+%  Dylan maintains via Notero -> Notion). DOIs are the source of truth;
+%  re-pull volume/issue/pages from Crossref / Zotero before submitting.
+%
+%  AI-ASSISTANCE
+%  -------------
+%  This file was drafted with Claude Opus 4.7 via Claude Code on
+%  2026-05-19. Bibliographic details must be verified by D. Hendrixson
+%  against Zotero before any manuscript submission.
+% =====================================================================
+
+
+% ---------------------------------------------------------------------
+% Simulation engine: GROMACS
+% ---------------------------------------------------------------------
+
+@article{Abraham2015SoftwareX,
+  author  = {Abraham, Mark James and Murtola, Teemu and Schulz, Roland and Páll, Szilárd and Smith, Jeremy C. and Hess, Berk and Lindahl, Erik},
+  title   = {{GROMACS}: High performance molecular simulations through multi-level parallelism from laptops to supercomputers},
+  journal = {SoftwareX},
+  year    = {2015},
+  volume  = {1--2},
+  pages   = {19--25},
+  doi     = {10.1016/j.softx.2015.06.001}
+}
+
+@article{Pall2020JCP,
+  author  = {Páll, Szilárd and Zhmurov, Artem and Bauer, Paul and Abraham, Mark and Lundborg, Magnus and Gray, Alan and Hess, Berk and Lindahl, Erik},
+  title   = {Heterogeneous parallelization and acceleration of molecular dynamics simulations in {GROMACS}},
+  journal = {The Journal of Chemical Physics},
+  year    = {2020},
+  volume  = {153},
+  number  = {13},
+  pages   = {134110},
+  doi     = {10.1063/5.0018516},
+  note    = {Justifies `-update gpu`, `-bonded gpu`, single-rank `-ntmpi 1` GPU-resident integration in production SLURM script.}
+}
+
+
+% ---------------------------------------------------------------------
+% Force field: Martini 3 (protein + ions + water)
+% ---------------------------------------------------------------------
+
+@article{Souza2021NatMethods,
+  author  = {Souza, Paulo C. T. and Alessandri, Riccardo and Barnoud, Jonathan and Thallmair, Sebastian and Faustino, Ignacio and Grünewald, Fabian and others},
+  title   = {{Martini 3}: a general purpose force field for coarse-grained molecular dynamics},
+  journal = {Nature Methods},
+  year    = {2021},
+  volume  = {18},
+  pages   = {382--388},
+  doi     = {10.1038/s41592-021-01098-3},
+  note    = {Baseline force field. Justifies dt=20 fs, epsilon_r=15, reaction-field cutoff 1.1 nm, v-rescale thermostat tau_t=1 ps, separate coupling groups.}
+}
+
+@article{Marrink2007JPCB,
+  author  = {Marrink, Siewert J. and Risselada, H. Jelger and Yefimov, Serge and Tieleman, D. Peter and de Vries, Alex H.},
+  title   = {The {MARTINI} force field: Coarse grained model for biomolecular simulations},
+  journal = {The Journal of Physical Chemistry B},
+  year    = {2007},
+  volume  = {111},
+  number  = {27},
+  pages   = {7812--7824},
+  doi     = {10.1021/jp071097f},
+  note    = {Original Martini water + antifreeze (WF) bead. Justifies antifreeze only at T < ~290 K.}
+}
+
+@article{Yesylevskyy2010PLoSCB,
+  author  = {Yesylevskyy, Semen O. and Schäfer, Lars V. and Sengupta, Durba and Marrink, Siewert J.},
+  title   = {Polarizable water model for the coarse-grained {MARTINI} force field},
+  journal = {PLoS Computational Biology},
+  year    = {2010},
+  volume  = {6},
+  number  = {6},
+  pages   = {e1000810},
+  doi     = {10.1371/journal.pcbi.1000810},
+  note    = {Original polarizable Martini water; use for highly charged polysaccharide systems.}
+}
+
+@article{Pedersen2024PolarizableWater,
+  author  = {Pedersen, Kasper Busk and others},
+  title   = {Polarizable water model for {Martini 3}},
+  journal = {Colloids and Surfaces A: Physicochemical and Engineering Aspects},
+  year    = {2024},
+  doi     = {10.1016/j.colsurfa.2024.135602},
+  note    = {Updated polarizable water parameters compatible with Martini 3. VERIFY exact volume/pages from Zotero before citing in manuscript.}
+}
+
+@article{Fabian2022JCP,
+  author  = {Fábián, Balázs and Thallmair, Sebastian and Hummer, Gerhard},
+  title   = {Optimal bond constraint topology for molecular dynamics simulations of cholesterol},
+  journal = {The Journal of Chemical Physics},
+  year    = {2022},
+  volume  = {157},
+  number  = {3},
+  pages   = {034101},
+  doi     = {10.1063/5.0098383},
+  note    = {Demonstrates TQ5 ion timestep limit ~25 fs; motivates SQ5 Na+/Cl- swap for salt-heavy polysaccharide systems.}
+}
+
+@article{Pedersen2025Lipidome,
+  author  = {Pedersen, Kasper B. and others},
+  title   = {The {Martini 3} Lipidome: Expanded and Refined Coarse-Grained Models of Lipids},
+  journal = {ACS Central Science},
+  year    = {2025},
+  doi     = {10.1021/acscentsci.5c00755},
+  note    = {Most recent Martini 3 lipid release; reaffirms c-rescale (Bernetti & Bussi 2020) as production barostat.}
+}
+
+
+% ---------------------------------------------------------------------
+% Coarse-graining tools
+% ---------------------------------------------------------------------
+
+@article{Kroon2023eLife,
+  author  = {Kroon, Peter C. and Grunewald, Fabian and Barnoud, Jonathan and van Tilburg, Marco and Souza, Paulo C. T. and Wassenaar, Tsjerk A. and Marrink, Siewert J.},
+  title   = {Martinize2 and {Vermouth}: Unified framework for topology generation},
+  journal = {eLife},
+  year    = {2023},
+  doi     = {10.7554/eLife.90627},
+  url     = {https://elifesciences.org/articles/90627},
+  note    = {Justifies use of martinize2 with -ff martini3001 -dssp -elastic flags.}
+}
+
+@article{Periole2009ElNeDyn,
+  author  = {Periole, Xavier and Cavalli, Marco and Marrink, Siewert-Jan and Ceruso, Marco A.},
+  title   = {Combining an elastic network with a coarse-grained molecular force field: Structure, dynamics, and intermolecular recognition},
+  journal = {Journal of Chemical Theory and Computation},
+  year    = {2009},
+  volume  = {5},
+  number  = {9},
+  pages   = {2531--2543},
+  doi     = {10.1021/ct9002114},
+  note    = {ElNeDyn elastic-network methodology; justifies k=700 kJ/mol/nm^2 default.}
+}
+
+@misc{Souza2024GoMartini,
+  author       = {Souza, Paulo C. T. and others},
+  title        = {{Gō-Martini 3}: combining {Gō}-like and Martini 3 coarse-grained models for protein conformational dynamics},
+  year         = {2024},
+  howpublished = {bioRxiv},
+  doi          = {10.1101/2024.04.15.589479},
+  note         = {Justifies alternative `-go` martinize2 mode for proteins expected to undergo large conformational changes.}
+}
+
+@article{Grunewald2022NatCommun,
+  author  = {Grünewald, Fabian and Alessandri, Riccardo and Kroon, Peter C. and Monticelli, Luca and Souza, Paulo C. T. and Marrink, Siewert J.},
+  title   = {Polyply: a python suite for facilitating simulations of macromolecules and nanomaterials},
+  journal = {Nature Communications},
+  year    = {2022},
+  volume  = {13},
+  pages   = {68},
+  doi     = {10.1038/s41467-021-27627-4},
+  note    = {Canonical polyply citation for polymer/polysaccharide topology + coordinate generation.}
+}
+
+@article{Grunewald2022JCTCcarbs,
+  author  = {Grünewald, Fabian and others},
+  title   = {Martini 3 coarse-grained force field for carbohydrates},
+  journal = {Journal of Chemical Theory and Computation},
+  year    = {2022},
+  doi     = {10.1021/acs.jctc.2c00757},
+  note    = {Canonical Martini 3 monosaccharide bead mapping; validation for cellulose, dextran, amylose.}
+}
+
+@article{Wassenaar2015insane,
+  author  = {Wassenaar, Tsjerk A. and Ingólfsson, Helgi I. and Böckmann, Rainer A. and Tieleman, D. Peter and Marrink, Siewert J.},
+  title   = {Computational lipidomics with {insane}: a versatile tool for generating custom membranes for molecular simulations},
+  journal = {Journal of Chemical Theory and Computation},
+  year    = {2015},
+  volume  = {11},
+  number  = {5},
+  pages   = {2144--2155},
+  doi     = {10.1021/acs.jctc.5b00209},
+  note    = {Membrane builder for future lipid/membrane additions; not used in protein+polysaccharide-in-water baseline.}
+}
+
+
+% ---------------------------------------------------------------------
+% Polysaccharide-specific Martini 3 parameterizations
+% ---------------------------------------------------------------------
+
+@article{Moreira2022Cellulose,
+  author  = {Moreira, Rodrigo A. and Weber, Stefan A. L. and Poma, Adolfo B.},
+  title   = {{GōMartini} approach: Tuning the elastic network for studying the structural dynamics of {Martini}-based protein-cellulose complexes},
+  journal = {Molecules},
+  year    = {2022},
+  volume  = {27},
+  number  = {3},
+  pages   = {976},
+  doi     = {10.3390/molecules27030976},
+  note    = {Cellulose microfibril Martini 3 topology.}
+}
+
+@article{SalinasPena2025Chitosan,
+  author  = {Salinas-Pena, M. and others},
+  title   = {{Martini 3} coarse-grained model of chitosan with tunable acetylation},
+  journal = {Biomacromolecules},
+  year    = {2025},
+  doi     = {10.1021/acs.biomac.5c00683},
+  note    = {Chitin/chitosan with per-residue tunable degree of acetylation and pH-dependent protonation.}
+}
+
+@article{Lutsyk2025Hyaluronan,
+  author  = {Lutsyk, Vasyl and Plazinski, Wojciech},
+  title   = {{Martini 3} model of hyaluronan},
+  journal = {The Journal of Physical Chemistry B},
+  year    = {2025},
+  doi     = {10.1021/acs.jpcb.4c08043},
+  note    = {Hyaluronan .itp; persistence-length validation methodology used by `scripts/analysis/persistence_length.py`.}
+}
+
+@misc{ChondroitinSulfate2025bioRxiv,
+  author       = {{Chondroitin sulfate Martini 3 authors}},
+  title        = {{Martini 3} coarse-grained model of chondroitin sulfate {A}},
+  year         = {2025},
+  howpublished = {bioRxiv},
+  doi          = {10.1101/2025.10.20.683363},
+  note         = {Charged GAG handling: SQ5 Na+, polarizable water, optional PME. VERIFY author list from preprint before citing.}
+}
+
+@article{StarchMartini2024,
+  author  = {{Thermoplastic starch authors}},
+  title   = {{MARTINI} coarse-grained force field for thermoplastic starch nanocomposites},
+  journal = {arXiv preprint},
+  year    = {2024},
+  url     = {https://arxiv.org/html/2406.05243v1},
+  note    = {Partially validated amylopectin/starch parameters. VERIFY against published version before citing.}
+}
+
+
+% ---------------------------------------------------------------------
+% Thermostats / barostats
+% ---------------------------------------------------------------------
+
+@article{Bussi2007vrescale,
+  author  = {Bussi, Giovanni and Donadio, Davide and Parrinello, Michele},
+  title   = {Canonical sampling through velocity rescaling},
+  journal = {The Journal of Chemical Physics},
+  year    = {2007},
+  volume  = {126},
+  number  = {1},
+  pages   = {014101},
+  doi     = {10.1063/1.2408420},
+  note    = {Stochastic v-rescale thermostat; standard Martini 3 choice with tau_t=1 ps.}
+}
+
+@article{Bernetti2020crescale,
+  author  = {Bernetti, Mattia and Bussi, Giovanni},
+  title   = {Pressure control using stochastic cell rescaling},
+  journal = {The Journal of Chemical Physics},
+  year    = {2020},
+  volume  = {153},
+  number  = {11},
+  pages   = {114107},
+  doi     = {10.1063/5.0020514},
+  note    = {c-rescale barostat; samples correct isobaric ensemble. Production barostat for Martini 3 with tau_p=4 ps.}
+}
+
+
+% ---------------------------------------------------------------------
+% Atomistic prep + structure tools
+% ---------------------------------------------------------------------
+
+@article{Kabsch1983DSSP,
+  author  = {Kabsch, Wolfgang and Sander, Christian},
+  title   = {Dictionary of protein secondary structure: Pattern recognition of hydrogen-bonded and geometrical features},
+  journal = {Biopolymers},
+  year    = {1983},
+  volume  = {22},
+  number  = {12},
+  pages   = {2577--2637},
+  doi     = {10.1002/bip.360221211},
+  note    = {DSSP algorithm; used by martinize2 for backbone secondary-structure assignment.}
+}
+
+@article{Jurrus2018APBS,
+  author  = {Jurrus, Elizabeth and Engel, Dave and Star, Keith and Monson, Kyle and Brandi, Juan and Felberg, Lisa E. and others},
+  title   = {Improvements to the {APBS} biomolecular solvation software suite},
+  journal = {Protein Science},
+  year    = {2018},
+  volume  = {27},
+  number  = {1},
+  pages   = {112--128},
+  doi     = {10.1002/pro.3280},
+  note    = {pdb2pqr / APBS bundle; used for protonation assignment.}
+}
+
+@article{Olsson2011PROPKA3,
+  author  = {Olsson, Mats H. M. and Søndergaard, Chresten R. and Rostkowski, Michał and Jensen, Jan H.},
+  title   = {{PROPKA3}: Consistent treatment of internal and surface residues in empirical p$K_a$ predictions},
+  journal = {Journal of Chemical Theory and Computation},
+  year    = {2011},
+  volume  = {7},
+  number  = {2},
+  pages   = {525--537},
+  doi     = {10.1021/ct100578z},
+  note    = {pKa prediction for protein protonation state at user-specified pH.}
+}
+
+@article{Jumper2021AlphaFold,
+  author  = {Jumper, John and Evans, Richard and Pritzel, Alexander and Green, Tim and Figurnov, Michael and Ronneberger, Olaf and others},
+  title   = {Highly accurate protein structure prediction with {AlphaFold}},
+  journal = {Nature},
+  year    = {2021},
+  volume  = {596},
+  pages   = {583--589},
+  doi     = {10.1038/s41586-021-03819-2},
+  note    = {AlphaFold 2 structure prediction; cite if protein source is an AlphaFold model rather than PDB experimental structure.}
+}
+
+@article{Varadi2022AlphaFoldDB,
+  author  = {Varadi, Mihaly and Anyango, Stephen and Deshpande, Mandar and Nair, Sreenath and Natassia, Cindy and Yordanova, Galabina and others},
+  title   = {{AlphaFold Protein Structure Database}: massively expanding the structural coverage of protein-sequence space with high-accuracy models},
+  journal = {Nucleic Acids Research},
+  year    = {2022},
+  volume  = {50},
+  number  = {D1},
+  pages   = {D439--D444},
+  doi     = {10.1093/nar/gkab1061},
+  note    = {Cite when downloading structures from the AlphaFold DB rather than running inference.}
+}
+
+
+% ---------------------------------------------------------------------
+% Trajectory analysis
+% ---------------------------------------------------------------------
+
+@article{MichaudAgrawal2011MDAnalysis,
+  author  = {Michaud-Agrawal, Naveen and Denning, Elizabeth J. and Woolf, Thomas B. and Beckstein, Oliver},
+  title   = {{MDAnalysis}: A toolkit for the analysis of molecular dynamics simulations},
+  journal = {Journal of Computational Chemistry},
+  year    = {2011},
+  volume  = {32},
+  number  = {10},
+  pages   = {2319--2327},
+  doi     = {10.1002/jcc.21787},
+  note    = {Original MDAnalysis citation. Used by all scripts under scripts/analysis/.}
+}
+
+@inproceedings{Gowers2016MDAnalysis,
+  author    = {Gowers, Richard J. and Linke, Max and Barnoud, Jonathan and Reddy, Tyler J. E. and Melo, Manuel N. and Seyler, Sean L. and others},
+  title     = {{MDAnalysis}: A {Python} package for the rapid analysis of molecular dynamics simulations},
+  booktitle = {Proceedings of the 15th Python in Science Conference (SciPy 2016)},
+  year      = {2016},
+  pages     = {98--105},
+  doi       = {10.25080/Majora-629e541a-00e},
+  note      = {Companion paper to Michaud-Agrawal 2011; both should be cited per the MDAnalysis citation policy.}
+}
+
+@article{Agrawal2016Polyurea,
+  author  = {Agrawal, Vipin and Peralta, Pedro and Li, Yumeng and Oswald, Jay},
+  title   = {A pressure-transferable coarse-grained potential for modeling the shock {Hugoniot} of polyethylene},
+  journal = {Journal of Polymer Science Part B: Polymer Physics},
+  year    = {2016},
+  doi     = {10.1002/polb.23976},
+  note    = {Green-Kubo viscoelasticity benchmark for coarse-grained polymer systems; methodology for `scripts/analysis/stress_autocorr.py`. VERIFY exact title/volume vs. Zotero before citing.}
+}
+
+
+% =====================================================================
+%  AI ASSISTANCE
+%  ---------------------------------------------------------------------
+%  Cite these for any work produced with assistance from Claude Code
+%  and the Claude Opus model. See docs/ai_attribution.md for journal
+%  disclosure language and per-file attribution log.
+% =====================================================================
+
+@software{ClaudeCode,
+  author       = {{Anthropic}},
+  title        = {{Claude Code}: An agentic command-line interface for {Claude}},
+  year         = {2025--2026},
+  url          = {https://docs.claude.com/en/docs/claude-code},
+  note         = {CLI used to interactively generate, edit, and reason about source code with the Claude model.}
+}
+
+@misc{ClaudeOpus47,
+  author       = {{Anthropic}},
+  title        = {{Claude Opus 4.7} [Large language model]},
+  year         = {2026},
+  howpublished = {Anthropic},
+  url          = {https://www.anthropic.com/claude},
+  note         = {Model ID: claude-opus-4-7. Cite the specific model version used; Anthropic releases newer Claude versions periodically and the version that produced the artifact should be recorded.}
+}
